@@ -193,7 +193,9 @@ begin
   AssertTrue(Pos('Subject: =?UTF-8?B?' + Base64Encode('Perché no') + '?=' + LineEnd, Wire) >= 0);
   AssertTrue(Pos('From: =?UTF-8?B?' + Base64Encode('Caffè "Roma"') + '?= <shop@example.com>' + LineEnd, Wire) >= 0);
   AssertTrue(Pos(LineEnd + Base64Encode('Città') + LineEnd, Wire) >= 0);
-  AssertTrue(Pos(' filename="societ_.pdf";' + LineEnd + ' filename*=UTF-8''''societ%C3%A0.pdf' + LineEnd, Wire) >= 0);
+  { a name that is not ASCII: only the RFC 2231 form (with a plain one beside it some readers show that) }
+  AssertTrue(Pos(' filename*=UTF-8''''societ%C3%A0.pdf' + LineEnd, Wire) >= 0);
+  AssertEquals(-1, Pos('filename="', Wire));
   { an ASCII name with a quote in it }
   Message.FromName := 'The "best" shop\';
   AssertTrue(Pos('From: "The \"best\" shop\\" <shop@example.com>' + LineEnd, Message.Compose()) >= 0);

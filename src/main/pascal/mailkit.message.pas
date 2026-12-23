@@ -265,19 +265,19 @@ begin
     Result := 'attachment';
 end;
 
-(* filename="..." for a reader that knows only ASCII, and for a name that is not ASCII also
-   filename*=UTF-8''... (RFC 2231), which the others read. *)
+(* filename="..." for an ASCII name; for any other name only filename*=UTF-8''... (RFC 2231), as
+   mail programs write it. Giving both is tempting (a plain name for old readers) but a reader may
+   then show the plain one: Python's email package does. *)
 function FileNameParameters(const Name: string): string;
 const
   Digits = '0123456789ABCDEF';
 var
   Index: Int;
-  Plain, Encoded: TStringBuilder;
+  Encoded: TStringBuilder;
   Unreserved: Boolean;
 begin
   if MailIsPrintableAscii(Name) then
     Exit('filename="' + Name + '"');
-  Plain := TStringBuilder.Create();
   Encoded := TStringBuilder.Create();
   for Index := 0 to Length(Name) - 1 do
   begin
@@ -291,12 +291,8 @@ begin
       Encoded.Append(Copy(Digits, Name[Index] shr 4, 1));
       Encoded.Append(Copy(Digits, Name[Index] and 15, 1));
     end;
-    if (Name[Index] >= 32) and (Name[Index] <= 126) then
-      Plain.AppendByte(Name[Index])
-    else if (Name[Index] and 192) <> 128 then
-      Plain.Append('_');
   end;
-  Result := 'filename="' + Plain.ToString() + '";' + LineEnd + ' filename*=UTF-8''''' + Encoded.ToString();
+  Result := 'filename*=UTF-8''''' + Encoded.ToString();
 end;
 
 constructor TMailMessage.Create;
