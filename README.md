@@ -55,8 +55,10 @@ What is decided here, and cannot be turned off:
 - **The recipients are all or none.** If the server refuses one, the message is not sent.
 
 Signing in is `AUTH PLAIN` or `AUTH LOGIN`, whichever the server offers. Not here: `CRAM-MD5`,
-OAuth (`XOAUTH2`: Gmail and Microsoft 365 want an "app password" instead), a certificate of the
-client.
+OAuth (`XOAUTH2`), a certificate of the client. Without OAuth: Gmail takes an "app password";
+**Microsoft 365 is retiring user and password for sending** (off by default for existing tenants
+from the end of December 2026, removal to be dated in 2027, then `550 5.7.30`): check its state
+before counting on it, or send through a delivery service.
 
 Which TLS: a provider installed by the program (`GTlsProvider`) if there is one; otherwise
 OpenSSL 3 when the machine has it (`libssl.so.3`: TLS 1.2 and 1.3), and when it has not, the TLS
