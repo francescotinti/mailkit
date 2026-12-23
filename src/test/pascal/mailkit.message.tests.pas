@@ -276,9 +276,11 @@ begin
   Message := NewMessage();
   Message.FromName := 'one' + #10 + 'two';
   AssertEquals('message name', FaultOfCheck(Message));
+  { no text at all is an empty text }
   Message := NewMessage();
   Message.Text := '';
-  AssertEquals('message body', FaultOfCheck(Message));
+  AssertEquals('', FaultOfCheck(Message));
+  AssertTrue(Pos('Content-Transfer-Encoding: base64' + LineEnd + LineEnd, Message.Compose()) = Length(Message.Compose()) - 37);
   Message := TMailMessage.Create();
   Message.From := 'shop@example.com';
   Message.Text := 'x';

@@ -57,7 +57,8 @@ type
     procedure Attach(const Name, ContentType, Content: string);
     function AttachmentCount: Int;
     { Raises EMail when the message cannot be sent as it is: mfAddress, or mfMessage with the
-      part in Detail ('from', 'recipients', 'subject', 'name', 'body'). }
+      part in Detail ('recipients', 'subject', 'name', 'identifier', 'boundary'). A message with
+      no text at all is allowed: it is an empty text. }
     procedure Check;
     { Headers and body, every line ended by CR LF. Calls Check. }
     function Compose: string;
@@ -391,8 +392,6 @@ begin
     raise EMail.CreateFault(mfMessage, 0, 'subject');
   if not MailHasNoControl(FromName) then
     raise EMail.CreateFault(mfMessage, 0, 'name');
-  if (Text = '') and (Html = '') then
-    raise EMail.CreateFault(mfMessage, 0, 'body');
   if (MessageId <> '') and not MailAddressOk(MessageId) then
     raise EMail.CreateFault(mfMessage, 0, 'identifier');
   if (Boundary <> '') and not MailIsPrintableAscii(Boundary) then
