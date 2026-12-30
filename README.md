@@ -95,6 +95,9 @@ address exists, or is written the way people write them, is not decided here (se
 
     ./build.sh          # PasBuild "test": expected "OK (28 tests)"
 
-`PASBUILD` and `BLAISE` say where the two programs are. The tests start an SMTP server of their
+`PASBUILD` and `BLAISE` say where the two programs are. Blaise v0.18.0-SNAPSHOT is needed (its main
+branch at commit `742b5a5`, 2026-12-30, or later): the connection calls two routines of Blaise's
+runtime that were renamed after v0.17.0 (`_WouldBlock`, `_Interrupted`), and with an older compiler
+the program does not start ("undefined symbol"). The tests start an SMTP server of their
 own inside the test program (`mailkit.fakeserver`), with the certificate of `src/test/tls`: made
 for the tests, its key is public on purpose.

@@ -44,8 +44,8 @@ type
 
 implementation
 
-function WouldBlock(Count: Int64): Boolean; external name 'WouldBlock';
-function Interrupted(Count: Int64): Boolean; external name 'Interrupted';
+function WouldBlock(Count: Int64): Boolean; external name '_WouldBlock';
+function Interrupted(Count: Int64): Boolean; external name '_Interrupted';
 
 constructor TFakeSmtp.Create;
 begin

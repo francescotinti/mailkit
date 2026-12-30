@@ -60,8 +60,8 @@ function MailTlsInUse: string;
 
 implementation
 
-function WouldBlock(Count: Int64): Boolean; external name 'WouldBlock';
-function Interrupted(Count: Int64): Boolean; external name 'Interrupted';
+function WouldBlock(Count: Int64): Boolean; external name '_WouldBlock';
+function Interrupted(Count: Int64): Boolean; external name '_Interrupted';
 function c_getpeername(Handle: Int32; Address, AddressLength: Pointer): Int32; external name 'getpeername';
 
 var
